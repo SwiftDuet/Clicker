@@ -12,6 +12,7 @@ Package.swift
 Distribute.yaml                  the profiles of sdbundler, for macOS, Windows and Linux
 Artwork/Icon/                    the application's icon, Icon.svg, and Icon.png made from it
 Distributables/                  where sdbundler puts what it makes (not committed)
+.github/workflows/Distribute.yml CI: makes the distributables of the Mac, Windows and Linux profiles, as zips
 Documentation/
 Sources/Clicker/                 the application
 Sources/Clicker/Frontend/        the pages, which the application uses by bundle, and the JavaScript that sdgen generates
