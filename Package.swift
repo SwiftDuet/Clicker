@@ -1,0 +1,36 @@
+// swift-tools-version: 6.4
+// The swift-tools-version declares the minimum version of Swift required to build this package.
+
+import PackageDescription
+
+let package = Package(
+    name: "Clicker",
+    platforms: [.macOS(.v14)],
+    dependencies: [
+        .package(url: "https://github.com/SwiftDuet/SwiftDuet.git", branch: "main", traits: [.defaults, "ApplePrivateAPIs"]),
+    ],
+    targets: [
+        // Targets are the basic building blocks of a package, defining a module or a test suite.
+        // Targets can depend on other targets in this package and products from dependencies.
+        // The application's identity, which sdbundler writes into AppIdentity.swift as Distribute.yaml's profile says.
+        .target(name: "SDBundlerMailbox"),
+        .executableTarget(
+            name: "Clicker",
+            dependencies: [
+                "SDBundlerMailbox",
+                .product(name: "SwiftDuet", package: "SwiftDuet"),
+            ],
+            resources: [.copy("Frontend")],
+            swiftSettings: [
+                .enableUpcomingFeature("ApproachableConcurrency"),
+            ],
+        ),
+        .testTarget(
+            name: "ClickerTests",
+            dependencies: ["Clicker"],
+            swiftSettings: [
+                .enableUpcomingFeature("ApproachableConcurrency"),
+            ],
+        ),
+    ]
+)

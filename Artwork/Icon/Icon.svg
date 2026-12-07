@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#63b0ff"/>
+      <stop offset="1" stop-color="#2352d8"/>
+    </linearGradient>
+    <linearGradient id="button" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cddfff"/>
+    </linearGradient>
+  </defs>
+  <!-- The background fills the canvas, with no margin and square corners: macOS rounds them. -->
+  <rect width="1024" height="1024" fill="url(#background)"/>
+  <!-- What it draws was made for a shape 824 wide, so it grows to fill the canvas. -->
+  <g transform="translate(512 512) scale(1.2) translate(-512 -512)">
+  <!-- The ripples of a click. -->
+  <circle cx="512" cy="530" r="335" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="16"/>
+  <circle cx="512" cy="530" r="285" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="16"/>
+  <!-- The button, with its edge and the plus that it counts with. -->
+  <circle cx="512" cy="566" r="230" fill="#173a9c" fill-opacity="0.55"/>
+  <circle cx="512" cy="530" r="230" fill="url(#button)"/>
+  <circle cx="512" cy="530" r="188" fill="none" stroke="#2352d8" stroke-opacity="0.18" stroke-width="10"/>
+  <rect x="482" y="410" width="60" height="240" rx="30" fill="#2c5fe6"/>
+  <rect x="392" y="500" width="240" height="60" rx="30" fill="#2c5fe6"/>
+  </g>
+</svg>
