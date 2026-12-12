@@ -48,7 +48,7 @@ final class DisplayWindow: Window, CounterDelegate {
     override var menuBar: MenuBar? {
         MenuBar {
             Menu.application
-            Menu("&File") {
+            Menu(Desktop.shared.standardTexts.fileMenu) {
                 MenuItem("&Print…", shortcut: "p") { self.printReport() }
                 MenuItem.close
             }
