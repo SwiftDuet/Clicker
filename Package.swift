@@ -12,7 +12,8 @@ let package = Package(
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
-        // The application's identity, which sdbundler writes into AppIdentity.swift as Distribute.yaml's profile says.
+        // The application's identity, which sd-cli bundle writes into AppIdentity.swift as Distribute.yaml's profile
+        // says.
         .target(name: "SDBundlerMailbox"),
         .executableTarget(
             name: "Clicker",
