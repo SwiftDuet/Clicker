@@ -7,7 +7,7 @@ let package = Package(
     name: "Clicker",
     platforms: [.macOS(.v14)],
     dependencies: [
-        .package(url: "https://github.com/SwiftDuet/SwiftDuet.git", branch: "main", traits: [.defaults, "ApplePrivateAPIs"]),
+        .package(url: "https://github.com/SwiftDuet/SwiftDuet.git", from: "1.0.0", traits: [.defaults, "ApplePrivateAPIs"]),
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
