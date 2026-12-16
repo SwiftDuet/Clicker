@@ -55,4 +55,5 @@ else:
     answer = input("Profile: ").strip()
     profile = buildable[int(answer) - 1] if answer.isdigit() and 0 < int(answer) <= len(buildable) else answer
 
-sys.exit(subprocess.run(["sd-cli", "bundle", "-p", profile, "-o", "Distributables", "--force"], cwd=root).returncode)
+bundle = ["swift", "run", "sd-cli", "bundle", "-p", profile, "-o", "Distributables", "--force"]
+sys.exit(subprocess.run(bundle, cwd=root).returncode)

@@ -7,7 +7,8 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 
+generate = ["swift", "run", "sd-cli", "generate", "Sources/Clicker", "-e", "js", "-w"]
 try:
-    sys.exit(subprocess.run(["sd-cli", "generate", "Sources/Clicker", "-e", "js", "-w"], cwd=root).returncode)
+    sys.exit(subprocess.run(generate, cwd=root).returncode)
 except KeyboardInterrupt:
     pass

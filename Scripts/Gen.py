@@ -7,4 +7,5 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 
-sys.exit(subprocess.run(["sd-cli", "generate", "Sources/Clicker", "-e", "js"], cwd=root).returncode)
+generate = ["swift", "run", "sd-cli", "generate", "Sources/Clicker", "-e", "js"]
+sys.exit(subprocess.run(generate, cwd=root).returncode)
