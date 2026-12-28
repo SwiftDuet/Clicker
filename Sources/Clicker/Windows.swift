@@ -8,6 +8,8 @@ import SwiftDuet
 final class DisplayWindow: Window, CounterDelegate {
     @Tell var count = 0
     @Tell var stride = 1
+    /// Whether the system has a share sheet, without which the page hides its button. Linux has none.
+    @Tell var canShare: Bool = ShareSheet.isAvailable
 
     private let counter: Counter
 
@@ -44,16 +46,28 @@ final class DisplayWindow: Window, CounterDelegate {
         counter.toggleStride()
     }
 
-    /// The application's menus, and File, with Print, which prints a report of the counter.
+    /// The application's menus, and File, with Print, which prints a report of the counter, and Share, which shares its
+    /// value where the system has a share sheet.
     override var menuBar: MenuBar? {
         MenuBar {
             Menu.application
             Menu(Desktop.shared.standardTexts.fileMenu) {
                 MenuItem("&Print…", shortcut: "p") { self.printReport() }
+                if canShare {
+                    MenuItem("&Share…") { self.share() }
+                }
                 MenuItem.close
             }
             Menu.edit
             Menu.window
+        }
+    }
+
+    /// Shares the counter's value as text.
+    @Invocable func share() {
+        let text = "Clicker: \(counter.count)"
+        Task {
+            await self.present(.share(.text(text)))
         }
     }
 

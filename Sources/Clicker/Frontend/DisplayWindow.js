@@ -6,6 +6,7 @@
  * @typedef {object} DisplayWindowState
  * @property {number} count
  * @property {number} stride
+ * @property {boolean} canShare Whether the system has a share sheet, without which the page hides its button. Linux has none.
  */
 
 /**
@@ -79,6 +80,15 @@ export const DisplayWindow = Object.freeze({
   /** @returns {Promise<void>} */
   toggleStride() {
     return be().invoke("toggleStride", {})
+  },
+
+  /**
+   * Shares the counter's value as text.
+   *
+   * @returns {Promise<void>}
+   */
+  share() {
+    return be().invoke("share", {})
   },
 })
 
