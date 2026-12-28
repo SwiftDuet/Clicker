@@ -7,7 +7,7 @@ let package = Package(
     name: "Clicker",
     platforms: [.macOS(.v14)],
     dependencies: [
-        .package(url: "https://github.com/SwiftDuet/SwiftDuet.git", from: "1.0.0", traits: [.defaults, "ApplePrivateAPIs"]),
+        .package(url: "https://github.com/SwiftDuet/SwiftDuet.git", from: "1.7.0", traits: [.defaults, "ApplePrivateAPIs"]),
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -28,10 +28,15 @@ let package = Package(
         ),
         .testTarget(
             name: "ClickerTests",
-            dependencies: ["Clicker"],
+            dependencies: [
+                "Clicker",
+                .product(name: "SwiftDuetTesting", package: "SwiftDuet"),
+            ],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),
             ],
+            // Generates the members of TestPage for the application's windows.
+            plugins: [.plugin(name: "SwiftDuetTestPagePlugin", package: "SwiftDuet")],
         ),
     ]
 )

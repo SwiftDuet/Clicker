@@ -17,7 +17,7 @@ Documentation/
 Sources/Clicker/                 the application
 Sources/Clicker/Frontend/        the pages, which the application uses by bundle, and the JavaScript that sd-cli generate writes
 Sources/SDBundlerMailbox/        receives the identity that sd-cli bundle writes in AppIdentity.swift
-Tests/ClickerTests/
+Tests/ClickerTests/              tests of the model, and of the windows with TestPage, without a screen
 Scripts/                         see Scripts/README.md
 ```
 
