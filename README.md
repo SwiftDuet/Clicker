@@ -21,4 +21,4 @@ Tests/ClickerTests/              tests of the model, and of the windows with Tes
 Scripts/                         see Scripts/README.md
 ```
 
-The organisation follows SwiftDuet's [model project organisation](https://github.com/SwiftDuet/CreateAppAssistant/blob/main/Documentation/ModelProjectOrganization.md).
+The organization follows SwiftDuet's [model project organization](https://github.com/SwiftDuet/CreateAppAssistant/blob/main/Documentation/ModelProjectOrganization.md).
